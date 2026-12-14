@@ -100,6 +100,10 @@ test('Страницы, ресурсы и внутренние ссылки в �
 
 test('Демонстрационные страницы закрыты для индексации', () => {
   assert.match(read('robots.txt'), /User-agent:\s*\*\s+Disallow:\s*\/\s*$/i);
+  if (process.env.PAGES_BASE_PATH) {
+    assert.equal(process.env.PAGES_BASE_PATH + '/', mount.pathname);
+    assert.ok(read('404.html').includes('<head><base href="' + mount.pathname + '">'));
+  }
   const html = [...files].filter(file => file.endsWith('.html'));
   assert.ok(html.length >= 52, 'Сборка неполная');
   for (const file of html) {

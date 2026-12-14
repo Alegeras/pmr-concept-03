@@ -21,6 +21,8 @@ pages.push({
   file:'404.html',title:'Страница не найдена',description:'Вернуться на главную страницу или перейти в каталог оборудования ПМР.',noCta:true,
   html:`<section class="wrap section not-found"><p class="eyebrow">Ошибка 404</p><h1>Страница не найдена</h1>${button('На главную','index.html')}${link('Открыть каталог','catalog.html')}</section>`
 });
+const basePath = process.env.PAGES_BASE_PATH || '';
+if (basePath && !/^\/[a-zA-Z0-9._-]+$/.test(basePath)) throw Error('Invalid Pages project path');
 const dest='dist/pages/';
 mkdirSync(dest,{recursive:true});
 cpSync('public',dest,{recursive:true});
@@ -29,9 +31,9 @@ for(const page of pages){
  if(ids.has(page.file)) throw new Error('Duplicate '+page.file);
  ids.add(page.file);
  let html=layout(page);
- if(page.file==='404.html'){
-  // Project Pages can serve this page from a nested missing URL.
-  html=html.replace('<head>', `<head><script>if(location.hostname.endsWith('.github.io') && location.pathname.split('/').length>3){const base=document.createElement('base');base.href=location.origin+'/'+location.pathname.split('/')[1]+'/';document.head.append(base)}</script>`);
+ if (page.file === '404.html' && basePath) {
+   // Set the base before the browser's preload scanner sees any asset URLs.
+   html = html.replace('<head>', '<head><base href="' + basePath + '/">');
  }
  writeFileSync(dest+page.file,html);
 }
