@@ -1,0 +1,16 @@
+{
+  "name": "pmr-concept-03",
+  "description": "ПМР — Marine Heritage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node scripts/build-pages.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test": "node --test tests/static.mjs",
+    "test:browser": "node tests/playwright.mjs"
+  },
+  "devDependencies": { "playwright": "1.62.1" }
+}
